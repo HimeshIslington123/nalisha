@@ -1,5 +1,5 @@
 "use client";
-
+import LanguageSwitcher from "./LanguageSwitcher";
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowRight } from "lucide-react";
@@ -255,15 +255,9 @@ export default function Navbar() {
             "
           >
             {mobileOpen ? (
-              <X
-                size={21}
-                strokeWidth={1.7}
-              />
+              <X size={21} strokeWidth={1.7} />
             ) : (
-              <Menu
-                size={21}
-                strokeWidth={1.7}
-              />
+              <Menu size={21} strokeWidth={1.7} />
             )}
           </button>
         </div>
@@ -281,11 +275,7 @@ export default function Navbar() {
             duration-300
             lg:hidden
 
-            ${
-              mobileOpen
-                ? "max-h-[650px] opacity-100"
-                : "max-h-0 opacity-0"
-            }
+            ${mobileOpen ? "max-h-[650px] opacity-100" : "max-h-0 opacity-0"}
           `}
         >
           <div
