@@ -6,7 +6,6 @@ import {
   Copy,
   Check,
   Share2,
-
   MessageCircle,
 } from "lucide-react";
 
@@ -21,42 +20,56 @@ export default function ShareButton({
 }: Props) {
   const [copied, setCopied] = useState(false);
 
-  const getUrl = () => window.location.href;
+  // Get URL only when running in the browser
+  const getUrl = () => {
+    if (typeof window === "undefined") return "";
+    return window.location.href;
+  };
 
+  // Copy article link
   const copyLink = async () => {
+    const url = getUrl();
+    if (!url) return;
+
     try {
-      await navigator.clipboard.writeText(getUrl());
+      await navigator.clipboard.writeText(url);
       setCopied(true);
 
       window.setTimeout(() => {
         setCopied(false);
       }, 2000);
     } catch {
-      window.prompt("Copy this article link:", getUrl());
+      window.prompt("Copy this article link:", url);
     }
   };
 
+  // Native sharing
   const shareNative = async () => {
+    const url = getUrl();
+    if (!url) return;
+
     if (navigator.share) {
       try {
         await navigator.share({
           title,
           text: description,
-          url: getUrl(),
+          url,
         });
       } catch {
-        // User cancelled sharing.
+        // User cancelled sharing
       }
     } else {
       await copyLink();
     }
   };
 
-  const facebookUrl =
-    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getUrl())}`;
-
+  // WhatsApp sharing
   const whatsappUrl =
-    `https://wa.me/?text=${encodeURIComponent(`${title} ${getUrl()}`)}`;
+    typeof window !== "undefined"
+      ? `https://wa.me/?text=${encodeURIComponent(
+          `${title} ${window.location.href}`
+        )}`
+      : "#";
 
   return (
     <div className="blog-share">
@@ -71,7 +84,6 @@ export default function ShareButton({
         <Share2 size={17} />
       </button>
 
-     
       <a
         href={whatsappUrl}
         target="_blank"
@@ -92,7 +104,9 @@ export default function ShareButton({
       </button>
 
       {copied && (
-        <span className="blog-copied">Link copied!</span>
+        <span className="blog-copied">
+          Link copied!
+        </span>
       )}
     </div>
   );
